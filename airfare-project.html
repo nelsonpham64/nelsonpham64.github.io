@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nelson Pham compares regression, decision trees and k-nearest neighbors to predict SpiceJet economy fares in XLMiner.">
+  <title>Airfare Price Prediction - Nelson Pham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,720&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=covid-cover-1">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html">Nelson Pham</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a class="nav-resume" href="assets/docs/nelson-pham-analytics-resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="page-shell reveal">
+        <p class="project-kicker">Predictive Analytics · ISDS 474 Group Project</p>
+        <h1 class="project-title">Airfare Price Prediction</h1>
+        <p class="project-summary">How well can we predict a ticket price from the route, flight schedule and time left before departure? I led the modeling for our team, comparing three approaches on 9,011 SpiceJet economy fares.</p>
+        <div class="project-meta">
+          <div class="meta-card"><span>My role</span><strong>Data preparation and modeling</strong></div>
+          <div class="meta-card"><span>Tools</span><strong>Excel and XLMiner</strong></div>
+          <div class="meta-card"><span>Best validation R²</span><strong>65.3% with kNN</strong></div>
+        </div>
+      </div>
+    </section>
+    <article class="article">
+      <section class="content-section reveal">
+        <h2>Working within Excel’s limits</h2>
+        <p>The full EaseMyTrip dataset contained over 300,000 listings, more than we could process in our XLMiner setup. I worked with my professor to narrow the analysis to SpiceJet economy fares. That kept the workflow manageable and limited what we could conclude about other airlines and cabin classes.</p>
+        <p>I checked for missing values, reviewed unusual fares and flight durations, and converted cities, time slots and stops into binary indicators. With duration and days until departure, that gave me 21 predictors.</p>
+      </section>
+      <section class="content-section reveal">
+        <h2>Comparing the models</h2>
+        <p>I randomly split the listings into 5,407 training rows and 3,604 validation rows. I compared each model on the same validation rows using root mean squared error (RMSE), which gives more weight to large misses. Lower values mean more accurate predictions.</p>
+        <div class="project-meta">
+          <div class="meta-card"><span>Linear regression</span><strong>₹2,534 RMSE</strong></div>
+          <div class="meta-card"><span>Regression tree</span><strong>₹2,203 RMSE</strong></div>
+          <div class="meta-card"><span>Nearest neighbors</span><strong>₹1,770 RMSE</strong></div>
+        </div>
+        <p>For k-nearest neighbors (kNN), I standardized the predictors so that differences in units wouldn’t dominate the comparison between flights. I tested one through ten neighbors. Averaging the fares of the nine most similar training listings gave the lowest validation RMSE, a 30.2% improvement over linear regression.</p>
+        <figure class="image-frame">
+          <a href="assets/images/airfare-knn.png"><img src="assets/images/airfare-knn.png" alt="XLMiner search log showing the lowest validation RMSE at k = 9 and a validation R² of 65.3%"></a>
+          <figcaption>Our group’s presentation shows the XLMiner settings and search results. Select the slide to enlarge it.</figcaption>
+        </figure>
+      </section>
+      <section class="content-section reveal">
+        <h2>What booking time revealed</h2>
+        <p>The regression tree’s first split separated flights departing within 14 days from those departing later. In the training data, fares averaged ₹8,122 for the closer departures and ₹5,313 for flights at least 15 days away.</p>
+        <p>That gap shows why booking time helped predict fares. It doesn’t tell us how much a traveler would save by booking the same flight earlier. I also used the validation data to choose k, so I’d want to check the winning model on a fresh set of fares before using it for future bookings.</p>
+      </section>
+      <div class="project-actions reveal">
+        <a class="button" href="index.html#projects">Back to Projects</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <span>&copy; 2026 Nelson Pham</span>
+      <span>Airfare Price Prediction</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=project-tabs-1"></script>
+</body>
+</html>
